@@ -22,6 +22,8 @@
     inputs.kix.lib.mkFlake {
       inherit inputs;
       clusters = {
+        # The cluster from the demo video on kix.run.
+        "shop" = ./demo/cluster.nix;
         "02-hello-world" = ./tutorials/02-hello-world/cluster.nix;
         "06-service-dep" = ./tutorials/06-service-dep/cluster.nix;
         "08-namespace-deps" = ./tutorials/08-namespace-deps/cluster.nix;
