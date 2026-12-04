@@ -7,8 +7,10 @@ Each example has its own folder under `tutorials/`, with a `cluster.nix`
 and a focused `README.md`. They are numbered in order of increasing
 complexity. Start at `02-hello-world` and walk forward.
 
-The repo also contains a sibling directory:
+The repo also contains these sibling directories:
 
+- `demo/` holds the `shop` cluster from the demo video on
+  [kix.run](https://kix.run/), with the steps to run it yourself.
 - `other/` — placeholder for examples that don't belong in the numbered
   tutorial sequence.
 - `how-to/` — reusable runnable scenarios shared by related how-to guides.
