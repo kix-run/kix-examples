@@ -3,10 +3,20 @@
 kix.buildCluster {
   modules = [
     kix.flavors.kind
-    (import ./network.nix { inherit kix packages; })
     (
       { ref, ... }:
       {
+        # The kind cluster already runs Cilium. Kix writes the network policies.
+        networkPolicy.enable = true;
+        cluster.roles.cni.binding = "shadowable";
+        instances.kube-system = {
+          platform-cilium.package = kix.mkImport {
+            roles = [ "cni" ];
+            out.helmChartConfig = null;
+          };
+          cilium.package = packages.experimental.cilium;
+        };
+
         instances.cnpg-system.cnpg-operator.package = packages.cnpg-operator;
 
         instances.shop = {

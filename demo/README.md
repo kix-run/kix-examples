@@ -9,14 +9,14 @@ yourself.
 
 | File | Lines | What it holds |
 | --- | --- | --- |
-| [`cluster.nix`](./cluster.nix) | 22 | The `shop` cluster: the Postgres operator, the database, and the web app |
-| [`network.nix`](./network.nix) | 15 | Tells Kix the cluster runs Cilium, and turns on network policy generation |
-| [`web.nix`](./web.nix) | 170 | The web app's package: a ConfigMap, a Deployment, and a Service |
-| [`kind-config.yaml`](./kind-config.yaml) | 7 | A kind cluster without its default CNI, for Cilium |
+| [`cluster.nix`](./cluster.nix) | 32 | The `shop` cluster: network policy settings, the Postgres operator, the database, and the web app |
+| [`web.nix`](./web.nix) | 95 | The web app's package: a Deployment and a Service |
 
-The root [`flake.nix`](../flake.nix) registers the cluster under the name
-`shop`. In the video the project has its own 16-line `flake.nix`, which is why
-the video counts four files and 225 lines.
+`cluster.nix` grows to 34 lines during the walkthrough, which is where the
+video's count of two files and 129 lines comes from. The root
+[`flake.nix`](../flake.nix) registers the cluster under the name `shop`, and
+[`kind-config.yaml`](./kind-config.yaml) creates a kind cluster without its
+default CNI, for Cilium.
 
 ## Prerequisites
 
@@ -85,7 +85,7 @@ web = {
 kix graph shop
 ```
 
-Kix prints every resource and what it waits for: 61 resources and 139
+Kix prints every resource and what it waits for: 60 resources and 137
 dependencies. `web` reads the database's address, so the database has to be
 ready first, and the database needs its operator before that.
 
@@ -98,9 +98,9 @@ kind create cluster --config demo/kind-config.yaml
 cilium install --wait
 ```
 
-Cilium is installed outside Kix here. `network.nix` tells Kix that the cluster
-already has it, and Kix writes a `CiliumNetworkPolicy` for every connection
-between the instances.
+Cilium is installed outside Kix here. The first lines of `cluster.nix` tell
+Kix that the cluster already has it, and Kix writes a `CiliumNetworkPolicy`
+for every connection between the instances.
 
 ```sh
 kix deploy shop -y
@@ -121,7 +121,7 @@ because it reads the database's address.
 Change the banner in `cluster.nix`:
 
 ```nix
-config.banner = "Hello from the shop";
+config.banner = "Free delivery this week";
 ```
 
 ```sh
@@ -130,8 +130,8 @@ kix deploy shop -y
 kix status shop
 ```
 
-The plan shows one changed line in the web app's ConfigMap, and that the web
-app restarts to pick it up. The deploy applies only that change.
+The plan shows one changed value in the web app's Deployment: the old banner
+and the new one. The deploy applies only that change.
 
 ## Clean up
 
