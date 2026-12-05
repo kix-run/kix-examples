@@ -36,13 +36,14 @@ in
 
   # Per-rule level. Key is `<category>.<rule>`.
   # Raises a built-in from "warning" to "error" so the build fails
-  # if a probe is missing.
-  levels."reliability.hasProbes" = "error";
+  # if a liveness probe is missing.
+  levels."reliability.hasLivenessProbe" = "error";
 
   rules = {
-    # 1. Whole built-in category. Bundles hasProbes,
-    #    boundedResources, hasResourceLimits, hasResourceRequests,
-    #    hasTerminationGracePeriod, hasPDB.
+    # 1. Whole built-in category. Bundles hasCpuRequest,
+    #    hasMemoryRequest, hasCpuLimit, hasMemoryLimit,
+    #    hasLivenessProbe, hasReadinessProbe,
+    #    hasTerminationGracePeriod, volumeHasSource.
     reliability = kix.rules.reliability;
 
     # region:customRules
