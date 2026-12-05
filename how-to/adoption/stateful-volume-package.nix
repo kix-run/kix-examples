@@ -9,7 +9,7 @@
 # The `meta.unsafe = [ "raw-pvc" ]` grant below is the explicit escape from
 # that rule. It exists here because these examples need to rename a claim on
 # demand to trigger the stateful migration gate, which is the thing being
-# demonstrated. Every grant is listed by the scorecard's `unsafeGrants` audit,
+# demonstrated. Every grant is listed by the scorecard's `noUnsafeGrants` audit,
 # so it stays visible rather than becoming a quiet exception.
 #
 # The claim's StorageClass comes from the `storageClasses` dependency, which

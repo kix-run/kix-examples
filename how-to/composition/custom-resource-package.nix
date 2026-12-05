@@ -21,6 +21,9 @@
       widgetCrd = scope.mkCRD (
         scope.crd.fromKind "Widget" { spec.group = "widgets.example.com"; }
         // {
+          # A Widget keeps no data, so deleting one loses nothing. Kix
+          # marks the kinds that hold data when it shows a delete.
+          holdsData = false;
           readiness = {
             path = "/status/phase";
             equals = "Ready";
@@ -41,6 +44,7 @@
       machineCrd = scope.mkCRD (
         scope.crd.fromKind "Machine" { spec.group = "machines.example.com"; }
         // {
+          holdsData = false;
           # region:customResourceGenerationField
           readiness = {
             path = "/status/printableStatus";

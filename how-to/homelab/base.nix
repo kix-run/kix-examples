@@ -128,10 +128,10 @@
     };
   };
 
-  # The full rule set at built-in severities, with the cap raised to error
-  # so that an error-severity finding fails the build.
+  # The full rule set at built-in levels, with the cap raised to error
+  # so that an error-level finding fails the build.
   scorecard = {
-    maxSeverity = "error";
+    maxDefaultLevel = "error";
     # Charts such as cilium-envoy emit prometheus.io scrape annotations by
     # convention, and no package declares that domain, so list it here.
     knownAnnotationDomains = [ "prometheus.io" ];

@@ -34,15 +34,15 @@ in
 {
   enable = true;
 
-  # Per-rule severity override. Key is `<category>.<rule>`.
+  # Per-rule level. Key is `<category>.<rule>`.
   # Raises a built-in from "warning" to "error" so the build fails
   # if a probe is missing.
-  ruleOverrides.byRule."reliability.hasProbes".severity = "error";
+  levels."reliability.hasProbes" = "error";
 
   rules = {
     # 1. Whole built-in category. Bundles hasProbes,
     #    boundedResources, hasResourceLimits, hasResourceRequests,
-    #    gracefulShutdown, hasPDB.
+    #    hasTerminationGracePeriod, hasPDB.
     reliability = kix.rules.reliability;
 
     # region:customRules
