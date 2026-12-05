@@ -45,9 +45,9 @@ under `custom`.
 
 ### Rule 1 — Built-in `reliability` + a raised level
 
-`kix.rules.reliability` bundles `hasProbes`, `boundedResources`,
-`hasResourceLimits`, `hasResourceRequests`, `hasTerminationGracePeriod`, and
-`hasPDB`. They run as `warning`/`info` by default. An entry in `levels`
+`kix.rules.reliability` bundles `hasCpuRequest`, `hasMemoryRequest`,
+`hasCpuLimit`, `hasMemoryLimit`, `hasLivenessProbe`, `hasReadinessProbe`,
+`hasTerminationGracePeriod`, and `volumeHasSource`. They run as `warning`/`info` by default. An entry in `levels`
 lets you raise one rule to `error` without copying or forking the
 built-in category.
 
@@ -116,7 +116,7 @@ cat result/kix-scorecard.json | jq '.findings[] | select(.severity=="error")'
 
 - **Force a probe miss:** delete `livenessProbe` from
   `reverse-proxy-package.nix`. Build fails with a clear assertion
-  message — that's `reliability.hasProbes` + the raised level
+  message — that's `reliability.hasLivenessProbe` + the raised level
   working together.
 - **Force a body-size default:** change `maxBodySize = "10m";` to
   `maxBodySize = "1m";`. Build fails (package-level error).
@@ -125,8 +125,8 @@ cat result/kix-scorecard.json | jq '.findings[] | select(.severity=="error")'
   `result/kix-scorecard.json` (see the note above on cluster-level
   rules).
 - **Soften a built-in:** add
-  `levels."reliability.boundedResources" = { level = "info"; reason = "..."; };`.
-  The resource-limit warnings drop to `info`. A lower level needs a
+  `levels."reliability.hasCpuLimit" = { level = "info"; reason = "..."; };`.
+  The CPU limit warnings drop to `info`. A lower level needs a
   reason.
 - **Disable a rule:** add
   `levels."reliability.hasTerminationGracePeriod" = { level = "off"; reason = "..."; };`.
