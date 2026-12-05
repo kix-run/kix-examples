@@ -39,16 +39,16 @@ the cluster imports `./scorecard.nix` and passes in `lib` and `kix`.
 ## The scorecard
 
 Open `scorecard.nix`. The top-level shape is small: `enable = true`,
-one `ruleOverrides` entry, and a `rules` attrset. The `rules` attrset
+one `levels` entry, and a `rules` attrset. The `rules` attrset
 turns on the built-in `reliability` category and adds two custom rules
 under `custom`.
 
-### Rule 1 — Built-in `reliability` + severity override
+### Rule 1 — Built-in `reliability` + a raised level
 
 `kix.rules.reliability` bundles `hasProbes`, `boundedResources`,
-`hasResourceLimits`, `hasResourceRequests`, `gracefulShutdown`, and
-`hasPDB`. They run as `warning`/`info` by default. Severity overrides
-let you raise one rule to `error` without copying or forking the
+`hasResourceLimits`, `hasResourceRequests`, `hasTerminationGracePeriod`, and
+`hasPDB`. They run as `warning`/`info` by default. An entry in `levels`
+lets you raise one rule to `error` without copying or forking the
 built-in category.
 
 ### Rule 2 — `proxyMaxBodySizeMustBeExplicit` (package-level)
@@ -116,7 +116,7 @@ cat result/kix-scorecard.json | jq '.findings[] | select(.severity=="error")'
 
 - **Force a probe miss:** delete `livenessProbe` from
   `reverse-proxy-package.nix`. Build fails with a clear assertion
-  message — that's `reliability.hasProbes` + the severity override
+  message — that's `reliability.hasProbes` + the raised level
   working together.
 - **Force a body-size default:** change `maxBodySize = "10m";` to
   `maxBodySize = "1m";`. Build fails (package-level error).
@@ -125,8 +125,9 @@ cat result/kix-scorecard.json | jq '.findings[] | select(.severity=="error")'
   `result/kix-scorecard.json` (see the note above on cluster-level
   rules).
 - **Soften a built-in:** add
-  `byRule."reliability.boundedResources".severity = "info";`. The
-  resource-limit warnings drop in severity.
+  `levels."reliability.boundedResources" = { level = "info"; reason = "..."; };`.
+  The resource-limit warnings drop to `info`. A lower level needs a
+  reason.
 - **Disable a rule:** add
-  `byRule."reliability.gracefulShutdown".enabled = false;`. It
-  disappears from the report entirely.
+  `levels."reliability.hasTerminationGracePeriod" = { level = "off"; reason = "..."; };`.
+  Its findings leave the report, and `kix check` counts the rule as off.
