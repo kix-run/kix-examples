@@ -24,6 +24,9 @@
           # A Widget keeps no data, so deleting one loses nothing. Kix
           # marks the kinds that hold data when it shows a delete.
           holdsData = false;
+          # Set controller to the operator that reconciles the kind, such
+          # as self.operator. This example runs none.
+          controller = null;
           readiness = {
             path = "/status/phase";
             equals = "Ready";
@@ -45,6 +48,7 @@
         scope.crd.fromKind "Machine" { spec.group = "machines.example.com"; }
         // {
           holdsData = false;
+          controller = null;
           # region:customResourceGenerationField
           readiness = {
             path = "/status/printableStatus";
