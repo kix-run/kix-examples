@@ -14,6 +14,9 @@
   meta = {
     version = "1.0.0";
     description = "Application used by the hostPath mount how-to";
+    # A hostPath volume is outside the baseline Pod Security level, which
+    # Kix enforces on a namespace when nothing asks for another.
+    podSecurity = "privileged";
   };
 
   build =
