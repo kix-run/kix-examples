@@ -14,9 +14,6 @@
   meta = {
     version = "1.0.0";
     description = "Application used by the hostPath mount how-to";
-    # A hostPath volume is outside the baseline Pod Security level, which
-    # Kix enforces on a namespace when nothing asks for another.
-    podSecurity = "privileged";
   };
 
   build =
@@ -40,6 +37,8 @@
       deployment =
         {
           name = scope.instanceName;
+          # The reason the cluster's approval error shows for this mount.
+          needs.hostPath = "keeps a cache on the node that survives pod restarts";
           spec = {
             replicas = 1;
             selector.matchLabels = scope.selectorLabels;
