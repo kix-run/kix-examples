@@ -92,11 +92,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797352119,
-        "narHash": "sha256-sf2RtUAsWkzH8D0bYypx2wktS0MpIRv0zEIcGSt7Ikw=",
+        "lastModified": 1797359735,
+        "narHash": "sha256-AzemoUmKmq7wC2nXlFaN/ggZaR5Igjc0ch5QlLwnXxI=",
         "owner": "kix-run",
         "repo": "kix",
-        "rev": "2bf7a7733d5a95ae21a797e97f5115cec7b5f12d",
+        "rev": "a744f8842201bfcbfdc594c837f65cfb1ee1e595",
         "type": "github"
       },
       "original": {
