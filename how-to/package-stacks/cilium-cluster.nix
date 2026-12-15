@@ -29,6 +29,64 @@ kix.buildCluster {
       # cluster.network.podCidr, the podSubnet in kind-cilium.yaml.
       instances.kube-system.cilium = {
         package = packages.experimental.cilium;
+        # The cluster approves what Cilium's pods use on the node.
+        approve = {
+          appArmorProfile = true;
+          capabilities = [
+            "NET_ADMIN"
+            "NET_RAW"
+            "IPC_LOCK"
+            "SYS_MODULE"
+            "SYS_ADMIN"
+            "SYS_RESOURCE"
+            "SYSLOG"
+            "SYS_PTRACE"
+          ];
+          hostNetwork = true;
+          hostPath = [
+            {
+              path = "/var/run/cilium";
+              write = true;
+            }
+            {
+              path = "/var/run/netns";
+              write = true;
+            }
+            {
+              path = "/sys/fs/bpf";
+              write = true;
+            }
+            {
+              path = "/proc";
+              write = true;
+            }
+            {
+              path = "/run/cilium/cgroupv2";
+              write = true;
+            }
+            {
+              path = "/opt/cni/bin";
+              write = true;
+            }
+            {
+              path = "/etc/cni/net.d";
+              write = true;
+            }
+            "/lib/modules"
+            {
+              path = "/run/xtables.lock";
+              write = true;
+            }
+          ];
+          hostPorts = [
+            9879
+            9964
+            9234
+          ];
+          privileged = true;
+          seLinuxOptions = [ "spc_t" ];
+          seccompProfile = true;
+        };
       };
       # endregion:ciliumInstance
     }

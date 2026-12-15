@@ -32,6 +32,13 @@ kix.buildCluster {
         # Add the standard Kubernetes alerts, recording rules, and monitors.
         defaultRules.enabled = true;
       };
+      # The module adds node-exporter. The cluster approves what its pods
+      # use on the node.
+      instances.monitoring-system.node-exporter.approve = {
+        hostNetwork = true;
+        hostPID = true;
+        hostPath = [ "/" ];
+      };
       # Grafana's administrator login. A real cluster keeps it in a SOPS
       # source or a secret-ref instead of the cluster file.
       instances.monitoring-system.grafana-admin = {
