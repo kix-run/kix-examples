@@ -18,6 +18,13 @@ kix.buildCluster {
       # region:hostPathApplicationInstance
       instances.hostpath-example.worker = {
         package = hostPathApp;
+        # The cluster approves the node folder the worker writes.
+        approve.hostPath = [
+          {
+            path = "/var/lib/example-cache";
+            write = true;
+          }
+        ];
       };
       # endregion:hostPathApplicationInstance
     }

@@ -1,16 +1,14 @@
 # stateful-volume-package.nix: a renameable PVC for migration-gate examples.
 #
-# This is a fixture, not a pattern to copy. An application package that builds
-# its own PersistentVolumeClaim fails evaluation; the supported shape is a
-# `storage` dependency on a separate persistent-volume-claim instance, which
-# leaves size, StorageClass and lifecycle with the cluster operator. See
+# This is a fixture, not a pattern to copy. A package may build a
+# PersistentVolumeClaim only as its root object, as this one does. An
+# application package takes a `storage` dependency on a separate
+# persistent-volume-claim instance instead, which leaves size, StorageClass and
+# lifecycle with the cluster operator. See
 # /docs/how-to/package-task-guides/provision-persistent-storage/.
 #
-# The `meta.unsafe = [ "raw-pvc" ]` grant below is the explicit escape from
-# that rule. It exists here because these examples need to rename a claim on
-# demand to trigger the stateful migration gate, which is the thing being
-# demonstrated. Every grant is listed by the scorecard's `noUnsafeGrants` audit,
-# so it stays visible rather than becoming a quiet exception.
+# These examples need to rename a claim on demand to trigger the stateful
+# migration gate, which is the thing being demonstrated.
 #
 # The claim's StorageClass comes from the `storageClasses` dependency, which
 # the kind flavor's platform import answers.
@@ -23,7 +21,6 @@
     description = "Stateful volume used to demonstrate migration detection";
     lifecycle = "stateful";
     scope = "namespace";
-    unsafe = [ "raw-pvc" ];
   };
 
   options = {

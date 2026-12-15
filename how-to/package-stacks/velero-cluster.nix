@@ -29,6 +29,21 @@ kix.buildCluster {
 
         velero = {
           package = packages.experimental.velero;
+          # The cluster approves what Velero's pods use on the node, and
+          # the cluster-admin binding Velero needs to back up any object.
+          approve = {
+            clusterAdmin = true;
+            hostPath = [
+              {
+                path = "/var/lib/kubelet/pods";
+                write = true;
+              }
+              {
+                path = "/var/lib/kubelet/plugins";
+                write = true;
+              }
+            ];
+          };
           config = {
             backupStorageLocation = {
               objectStorage.bucket = "example-cluster-backups";

@@ -17,6 +17,7 @@
     ./platform.nix
     ./services.nix
     kix.modules.experimental.monitoring
+    (import ./approvals.nix).monitoring
   ];
 
   # Let Kix add the stable packages that other instances depend on.

@@ -35,15 +35,34 @@ kix.buildCluster {
           };
         };
 
-        # Loki's own configuration, merged over the package's.
-        instances.${config.monitoring.namespace}.loki.config.settings = {
-          limits_config.retention_period = "72h";
+        instances.${config.monitoring.namespace} = {
+          # Loki's own configuration, merged over the package's.
+          loki.config.settings = {
+            limits_config.retention_period = "72h";
+          };
+
+          # The cluster approves what the log shipper's pods use on the node.
+          loki-logs.approve = {
+            hostPath = [
+              "/var/log"
+              {
+                path = "/var/lib/vector/monitoring-system.loki-logs";
+                write = true;
+              }
+            ];
+          };
         };
         # endregion:lokiStack
       }
     )
-    # Grafana's administrator login, as in how-to-package-monitoring.
+    # Grafana's administrator login and the node-exporter approval, as in
+    # how-to-package-monitoring.
     {
+      instances.monitoring-system.node-exporter.approve = {
+        hostNetwork = true;
+        hostPID = true;
+        hostPath = [ "/" ];
+      };
       instances.monitoring-system.grafana-admin = {
         package = packages.secret;
         aliases = [ "grafanaAdmin" ];

@@ -25,6 +25,7 @@ kix.buildCluster {
   modules = [
     kix.flavors.kind
     ./platform.nix
+    (import ./approvals.nix).cilium
 
     (
       { lib, ... }:
