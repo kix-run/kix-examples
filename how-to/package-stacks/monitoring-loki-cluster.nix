@@ -36,10 +36,8 @@ kix.buildCluster {
         };
 
         instances.${config.monitoring.namespace} = {
-          # Loki's own configuration, merged over the package's.
-          loki.config.settings = {
-            limits_config.retention_period = "72h";
-          };
+          # Loki deletes logs after three days.
+          loki.config.retention.period = "72h";
 
           # The cluster approves what the log shipper's pods use on the node.
           loki-logs.approve = {
